@@ -91,7 +91,7 @@ function run_expts(method::Int64, obj::Int64, datafolder::String)
 
 
 
-    for dataset in ["trivago_125_lcc"]
+    for dataset in ["house-committees, senate-committees"]
 
         println("dataset = ", dataset)
         push!(dataname_list, dataset)
@@ -137,7 +137,7 @@ function run_expts(method::Int64, obj::Int64, datafolder::String)
 
         if method == 9
             inc_reward_d = cumulative_to_incremental(reward_d)
-            eS, alpS, time_req = genden_ILP_full(edge_list, inc_reward_d, order, eweights, n, false)
+            eS, alpS, time_req = genden_ILP_full(edge_list, inc_reward_d, order, eweights, n, false; time_limit=86400.0, density_tol=1e-6,threads=32,logdir="results/", return_info=true)
             S_opt = findall(x -> x == 1, eS)
             _, etouchS_edges = etouchS(H, S_opt)
             _, einS_edges = einS(H, order, S_opt)
@@ -360,13 +360,13 @@ end
 datafolder = "datafolder"
 
 #Example usage of runing experiments
-run_expts(1, 1, datafolder)
-run_expts(1, 2, datafolder)
-run_expts(1, 3, datafolder)
-run_expts(1, 4, datafolder)
-run_expts(1, 5, datafolder)
-run_expts(1, 7, datafolder)
-run_expts(1, 6, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
+run_expts(9, 7, datafolder)
 
 # run_expts(2,1,datafolder)
 # run_expts(2,2,datafolder)
