@@ -1,6 +1,8 @@
 
 
-const DATA_DIR = "datafolder"
+# const DATA_DIR = "datafolder"
+const REPO_ROOT = dirname(@__DIR__)
+const DATA_DIR = joinpath(REPO_ROOT, "datafolder")
 # Explicit paths relative to DATA_DIR: each dataset may live in a different folder.
 const DATASETS = [
     joinpath("large-datasets", "house-committees.mat"),
@@ -22,7 +24,8 @@ const REWARD_IDS = [7]
 const GUROBI_THREADS = 32
 const TIME_LIMIT = 5 * 60.0  # seconds, for the entire iterative ILP procedure
 const DENSITY_TOL = 1e-6
-const RESULTS_ROOT = joinpath("results", "journal_rerun")
+# const RESULTS_ROOT = joinpath("results", "journal_rerun")
+const RESULTS_ROOT = joinpath(REPO_ROOT, "results", "test_5min")
 const RESUME = false  # skips any attempt with a saved result, including time-limit runs
 
 # ===========================================================
