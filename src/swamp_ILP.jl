@@ -33,7 +33,7 @@ function genden_decision(
     n::Int64,
     pair2lin::Dict,
     outflag::Bool=false;
-    remaining_time::Real=36000.0,
+    remaining_time::Real=28800.0,
     threads::Int=32,
     logfile::Union{Nothing,String}=nothing,
     return_info::Bool=false
