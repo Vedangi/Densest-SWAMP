@@ -7,8 +7,8 @@ const DATA_DIR = joinpath(REPO_ROOT, "datafolder")
 const DATASETS = [
     joinpath("large-datasets", "house-committees.mat"),
     joinpath("large-datasets", "senate-committees.mat"),
-    # joinpath("large-datasets", "contact-high-school.mat"),
-    # joinpath("large-datasets", "contact-primary-school.mat"),
+    joinpath("large-datasets", "contact-high-school.mat"),
+    joinpath("large-datasets", "contact-primary-school.mat"),
     # joinpath("small_benchmarks", "trivago-small", "trivago_379_lcc.mat"),
 ]
 
@@ -19,14 +19,14 @@ const METHOD_IDS = [9]
 
 # 1 standard, 2 all_but_one, 3 atleast_half, 4 scaled_power1,
 # 5 scaled_power2, 6 power_0pt5, 7 atleast_two.
-const REWARD_IDS = [3]
+const REWARD_IDS = [3,7,2,6]
 
 const GUROBI_THREADS = 32
-const TIME_LIMIT = 5 * 60.0  # seconds, for the entire iterative ILP procedure
+const TIME_LIMIT = 8 * 60 * 60.0  # seconds, for the entire iterative ILP procedure
 const DENSITY_TOL = 1e-6
 # const RESULTS_ROOT = joinpath("results", "journal_rerun")
 const RESULTS_ROOT = joinpath(REPO_ROOT, "results", "test_5min")
-const RESUME = false  # skips any attempt with a saved result, including time-limit runs
+const RESUME = true  # skips any attempt with a saved result, including time-limit runs
 
 # ===========================================================
 
